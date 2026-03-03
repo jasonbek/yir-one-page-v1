@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canada ICI — 2024 Year in Review</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ici-red:        #D80010;
+    --amg-blue:       #009DD6;
+    --ici-grey:       #313D48;
+    --ici-navy:       #00105F;
+    --ici-light-grey: #7B7B7B;
+    --white:          #f0eeea;
+    --muted:          rgba(240,238,234,0.5);
+    --deep-space:     #03040a;
+  }
+
+  /* Aktiv Grotesk isn't available via Google Fonts.
+     Barlow is the closest open match in weight and geometry.
+     Swap for Aktiv Grotesk via Adobe Fonts when deploying. */
+
+  body {
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Barlow', Arial, sans-serif;
+  }
+
+  .canvas {
+    position: relative;
+    width: min(100vw, 177.78vh);
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    background: var(--deep-space);
+  }
+
+  /* ── BACKGROUND ── */
+  .stars {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 34% 72%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 58% 12%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 76% 45%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 91% 23%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 8%  55%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 45% 88%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 67% 67%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 23% 91%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 82% 78%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 35%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 40%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 88% 58%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 20%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 72% 90%, rgba(255,255,255,0.6) 0%, transparent 100%);
+  }
+
+  .nebula {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 15% 50%, rgba(0,16,95,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 85% 30%, rgba(0,157,214,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 30% at 50% 90%, rgba(240,238,234,0.03) 0%, transparent 70%);
+  }
+
+  /* Orbit rings — ICI Navy tint */
+  .orbit-ring {
+    position: absolute;
+    border: 1px solid rgba(0,16,95,0.4);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    width: 110%; aspect-ratio: 1;
+    animation: spin 40s linear infinite;
+  }
+  .orbit-ring-2 {
+    position: absolute;
+    border: 1px solid rgba(0,157,214,0.15);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    width: 80%; aspect-ratio: 1;
+    animation: spin 60s linear infinite reverse;
+  }
+  @keyframes spin {
+    from { transform: translate(-50%,-50%) rotate(0deg); }
+    to   { transform: translate(-50%,-50%) rotate(360deg); }
+  }
+
+  /* Planet — navy tones */
+  .planet {
+    position: absolute;
+    right: 8%; top: 50%;
+    transform: translateY(-50%);
+    width: 26%; aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%,
+      #0a1f5c 0%, #00105F 45%, #000a30 100%
+    );
+    box-shadow:
+      inset -8px -8px 30px rgba(0,0,0,0.9),
+      inset 4px 4px 20px rgba(0,157,214,0.2),
+      0 0 60px rgba(0,16,95,0.3),
+      0 0 120px rgba(0,157,214,0.08);
+    animation: planet-rise 1.2s ease-out 0.3s both;
+  }
+  @keyframes planet-rise {
+    from { opacity:0; transform: translateY(-40%) scale(0.85); }
+    to   { opacity:1; transform: translateY(-50%) scale(1); }
+  }
+
+  /* Red accent line on planet — ICI Red */
+  .planet::after {
+    content: '';
+    position: absolute;
+    top: 38%; left: 5%; right: 5%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,157,214,0.25), transparent);
+  }
+
+  /* ── PERSISTENT UI ── */
+  .top-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: clamp(40px, 7%, 64px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4%;
+    border-bottom: 1px solid rgba(0,16,95,0.4);
+    z-index: 10;
+  }
+
+  .logo {
+    height: clamp(18px, 3.5%, 32px);
+    width: auto;
+    opacity: 0.9;
+    /* SVG has white/light elements — filter to ensure visibility on dark bg */
+    filter: brightness(10) saturate(0);
+  }
+
+  .top-bar-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  .year-label {
+    font-size: clamp(0.45rem, 0.8vw, 0.65rem);
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(240,238,234,0.5);
+  }
+
+  .status-label {
+    font-size: clamp(0.4rem, 0.65vw, 0.55rem);
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(240,238,234,0.3);
+  }
+
+  /* ICI Red accent line top */
+  .red-line {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--ici-red);
+  }
+
+  /* ── SCENES ── */
+  .scene {
+    position: absolute;
+    top: clamp(40px, 7%, 64px);
+    bottom: 0; left: 0; right: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 6%;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 5;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(16px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  @keyframes fadeOut {
+    from { opacity:1; }
+    to   { opacity:0; }
+  }
+
+  .scene.entering {
+    visibility: visible;
+    animation: fadeUp 0.7s ease-out forwards;
+  }
+  .scene.leaving {
+    visibility: visible;
+    opacity: 1;
+    animation: fadeOut 0.5s ease-in forwards;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .eyebrow {
+    font-size: clamp(0.45rem, 0.85vw, 0.7rem);
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--amg-blue);
+    margin-bottom: 0.7em;
+  }
+
+  .headline {
+    font-size: clamp(1.6rem, 4.5vw, 4rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.15;
+    max-width: 55%;
+  }
+
+  .headline strong {
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .headline em {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .subtext {
+    font-size: clamp(0.6rem, 1.1vw, 0.9rem);
+    color: var(--muted);
+    margin-top: 1.2em;
+    max-width: 44%;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .divider {
+    width: clamp(40px, 8%, 80px);
+    height: 2px;
+    background: rgba(240,238,234,0.3);
+    margin: 1.2em 0;
+  }
+
+  /* Stat layout */
+  .stat-number {
+    font-size: clamp(3rem, 10vw, 8.5rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
+
+  .stat-number .prefix,
+  .stat-number .suffix {
+    color: rgba(240,238,234,0.5);
+    font-weight: 300;
+  }
+
+  .stat-label {
+    font-size: clamp(0.6rem, 1.1vw, 0.9rem);
+    font-weight: 500;
+    color: var(--amg-blue);
+    letter-spacing: 0.12em;
+    margin-top: 0.6em;
+    text-transform: uppercase;
+  }
+
+  .stat-context {
+    font-size: clamp(0.55rem, 1vw, 0.8rem);
+    color: var(--muted);
+    margin-top: 0.8em;
+    max-width: 40%;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* Closing scene */
+  .closing-eyebrow {
+    font-size: clamp(0.45rem, 0.85vw, 0.7rem);
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--amg-blue);
+    margin-bottom: 1em;
+  }
+
+  .closing-headline {
+    font-size: clamp(1.4rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.2;
+    max-width: 52%;
+  }
+
+  .closing-headline em {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--amg-blue);
+  }
+
+  .closing-sub {
+    font-size: clamp(0.6rem, 1vw, 0.85rem);
+    color: var(--muted);
+    margin-top: 1.5em;
+    line-height: 1.9;
+    max-width: 38%;
+    font-weight: 300;
+  }
+
+  .closing-tagline {
+    font-size: clamp(0.45rem, 0.75vw, 0.65rem);
+    letter-spacing: 0.25em;
+    color: rgba(240,238,234,0.4);
+    text-transform: uppercase;
+    margin-top: 2em;
+    font-weight: 400;
+  }
+
+  /* ── PROGRESS DOTS ── */
+  .progress {
+    position: absolute;
+    bottom: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 7px;
+    z-index: 20;
+  }
+
+  .dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: rgba(0,157,214,0.3);
+    transition: background 0.4s, transform 0.4s;
+    cursor: pointer;
+  }
+
+  .dot.active {
+    background: var(--amg-blue);
+    transform: scale(1.6);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+
+    body { align-items: stretch; }
+
+    /* Full viewport height, no fixed aspect ratio */
+    .canvas {
+      width: 100vw;
+      height: 100dvh;
+      aspect-ratio: unset;
+    }
+
+    /* Planet shrinks and moves to bottom right corner — decorative only */
+    .planet {
+      width: 55%;
+      right: -10%;
+      top: auto;
+      bottom: -10%;
+      transform: none;
+      opacity: 0.4;
+    }
+
+    /* Hide orbit rings on small screens — too noisy */
+    .orbit-ring,
+    .orbit-ring-2 { display: none; }
+
+    /* Top bar — stack logo and label */
+    .top-bar {
+      height: auto;
+      padding: 16px 5%;
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .logo { height: 22px; }
+
+    .year-label  { font-size: 0.55rem; }
+    .status-label { display: none; }
+
+    /* Scenes fill below top bar */
+    .scene {
+      top: 56px;
+      padding: 0 7%;
+      justify-content: center;
+    }
+
+    /* Typography — open up max-widths, increase font floors */
+    .eyebrow       { font-size: 0.65rem; margin-bottom: 0.6em; }
+
+    .headline      { font-size: clamp(2rem, 8vw, 3rem); max-width: 92%; }
+
+    .subtext       { font-size: 0.85rem; max-width: 92%; margin-top: 1em; }
+
+    .divider       { margin: 1em 0; }
+
+    .stat-number   { font-size: clamp(4rem, 18vw, 7rem); }
+
+    .stat-label    { font-size: 0.75rem; }
+
+    .stat-context  { font-size: 0.8rem; max-width: 92%; }
+
+    .closing-eyebrow  { font-size: 0.65rem; }
+
+    .closing-headline { font-size: clamp(1.8rem, 7vw, 2.8rem); max-width: 92%; }
+
+    .closing-sub      { font-size: 0.8rem; max-width: 92%; }
+
+    .closing-tagline  { font-size: 0.6rem; margin-top: 1.5em; }
+
+    /* Dots — slightly bigger tap target on mobile */
+    .dot { width: 6px; height: 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <div class="red-line"></div>
+  <div class="stars"></div>
+  <div class="nebula"></div>
+  <div class="orbit-ring"></div>
+  <div class="orbit-ring-2"></div>
+  <div class="planet"></div>
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    <img
+      class="logo"
+      src="https://www.canadaici.com/wp-content/uploads/2026/03/Canada-ICI-logo-RGB-3.svg"
+      alt="Canada ICI"
+    />
+    <div class="top-bar-right">
+      <div class="year-label">2025 — Year in Review</div>
+      <div class="status-label">Orbital Command // Systems Nominal</div>
+    </div>
+  </div>
+
+  <!-- SCENE 0: Intro -->
+  <div class="scene" id="s0">
+    <div class="eyebrow">A Year of Going Further</div>
+    <div class="headline">The year we <em>reached further</em> than ever before.</div>
+    <div class="divider"></div>
+    <div class="subtext">Welcome to Canada ICI's 2025 Year in Review. This is a story of shared success. The text here is all placeholders and dummy data. Just a proof of concept.</div>
+  </div>
+
+  <!-- SCENE 1: Transaction Volume -->
+  <div class="scene" id="s1">
+    <div class="eyebrow">Transactions</div>
+    <div class="stat-number">789</div>
+    <div class="stat-label">Transactions completed coast to coast</div>
+    <div class="divider"></div>
+    <div class="stat-context">Every deal a mission. Every client, a destination reached.</div>
+  </div>
+
+  <!-- SCENE 2: Transaction Value -->
+  <div class="scene" id="s2">
+    <div class="eyebrow">Transaction Value</div>
+    <div class="stat-number"><span class="prefix">$</span>13<span class="suffix">B</span></div>
+    <div class="stat-label">Total deal value in 2025</div>
+    <div class="divider"></div>
+    <div class="stat-context">Thirteen billion dollars in commercial mortgage volume. Canada's leading brokerage, by every measure.</div>
+  </div>
+
+  <!-- SCENE 3: Company Growth -->
+  <div class="scene" id="s3">
+    <div class="eyebrow">People</div>
+    <div class="stat-number">46</div>
+    <div class="stat-label">New team members joined in 2024</div>
+    <div class="divider"></div>
+    <div class="stat-context">The crew grows. The mission expands.</div>
+  </div>
+
+  <!-- SCENE 4: Markets -->
+  <div class="scene" id="s4">
+    <div class="eyebrow">Markets</div>
+    <div class="stat-number">95</div>
+    <div class="stat-label">Markets served across Canada</div>
+    <div class="divider"></div>
+    <div class="stat-context">From major metros to markets others overlook — our reach is national.</div>
+  </div>
+
+  <!-- SCENE 5: Miles Travelled -->
+  <div class="scene" id="s5">
+    <div class="eyebrow">Company Retreat</div>
+    <div class="stat-number">8,670</div>
+    <div class="stat-label">Miles travelled for our company-wide retreat</div>
+    <div class="divider"></div>
+    <div class="stat-context">Every kilometre a signal — this team shows up.</div>
+  </div>
+
+  <!-- SCENE 6: Retreat Participants -->
+  <div class="scene" id="s6">
+    <div class="eyebrow">Together</div>
+    <div class="stat-number">120</div>
+    <div class="stat-label">Participants at the company-wide retreat</div>
+    <div class="divider"></div>
+    <div class="stat-context">One hundred and twenty people. One mission.</div>
+  </div>
+
+  <!-- SCENE 7: Rapid Fire Sessions -->
+  <div class="scene" id="s7">
+    <div class="eyebrow">Knowledge Sharing</div>
+    <div class="stat-number">20</div>
+    <div class="stat-label">National Rapid Fire Sessions conducted</div>
+    <div class="divider"></div>
+    <div class="stat-context">Team experience sharing, coast to coast. The smartest room in the building gets smarter.</div>
+  </div>
+
+  <!-- SCENE 8: Industry Panels -->
+  <div class="scene" id="s8">
+    <div class="eyebrow">Industry</div>
+    <div class="stat-number">5</div>
+    <div class="stat-label">Industry panels participated in</div>
+    <div class="divider"></div>
+    <div class="stat-context">Representing Canada ICI at the tables that shape the industry.</div>
+  </div>
+
+  <!-- SCENE 9: Community Events -->
+  <div class="scene" id="s9">
+    <div class="eyebrow">Community</div>
+    <div class="stat-number">24</div>
+    <div class="stat-label">Community and charity events participated in</div>
+    <div class="divider"></div>
+    <div class="stat-context">Because the mission extends beyond the deal.</div>
+  </div>
+
+  <!-- SCENE 10: Wellness KM -->
+  <div class="scene" id="s10">
+    <div class="eyebrow">Health & Wellness</div>
+    <div class="stat-number">547</div>
+    <div class="stat-label">Total KM walked in wellness competitions</div>
+    <div class="divider"></div>
+    <div class="stat-context">A team that moves together, grows together.</div>
+  </div>
+
+  <!-- SCENE 11: Outro -->
+  <div class="scene" id="s11">
+    <div class="closing-eyebrow">What's Ahead</div>
+    <div class="closing-headline">2026 has already <em>launched!</em></div>
+    <div class="closing-sub">The continued trajectory is clear. The team is ready. The next journey together awaits.</div>
+    <div class="divider"></div>
+    <div class="closing-tagline">Canada ICI — Leaders in Capital</div>
+  </div>
+
+  <!-- Progress dots -->
+  <div class="progress" id="progress"></div>
+
+</div>
+
+<script>
+  const sceneIds  = ['s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11'];
+  const durations = [5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 8000];
+
+  let current = 0;
+  let timer   = null;
+
+  // Build dots dynamically
+  const progressEl = document.getElementById('progress');
+  sceneIds.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'dot';
+    dot.id = `d${i}`;
+    dot.addEventListener('click', () => showScene(i));
+    progressEl.appendChild(dot);
+  });
+
+  function showScene(index) {
+    clearTimeout(timer);
+
+    // Hard-hide all scenes
+    sceneIds.forEach(id => {
+      const el = document.getElementById(id);
+      el.classList.remove('entering', 'leaving');
+      el.style.visibility = 'hidden';
+      el.style.opacity    = '0';
+    });
+
+    // Update dots
+    sceneIds.forEach((_, i) => {
+      document.getElementById(`d${i}`).classList.toggle('active', i === index);
+    });
+
+    // Show new scene
+    const el = document.getElementById(sceneIds[index]);
+    el.style.visibility = 'visible';
+    el.style.opacity    = '';
+    void el.offsetWidth; // force reflow
+    el.classList.add('entering');
+    current = index;
+
+    // Schedule next
+    timer = setTimeout(() => {
+      el.classList.remove('entering');
+      el.classList.add('leaving');
+      setTimeout(() => {
+        showScene((index + 1) % sceneIds.length);
+      }, 500);
+    }, durations[index]);
+  }
+
+  showScene(0);
+</script>
+</body>
+</html>
